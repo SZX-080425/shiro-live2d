@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shiro · 白龙 — Live2D 角色模型</title>
+<meta name="description" content="Shiro · 白龙：可直接用于 VTube Studio 的 Live2D 角色模型，附带离线网页互动预览与完整制作素材。">
+<meta property="og:title" content="Shiro · 白龙 — Live2D 角色模型">
+<meta property="og:description" content="可直接用于 VTube Studio 的 Live2D 角色模型，附离线网页互动预览与完整制作素材。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/preview.jpg">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #0b0918;
+    --text: #f1efff;
+    --muted: #a9a2c8;
+    --accent: #b9a6ff;
+    --accent-2: #8e7dff;
+    --line: rgba(198, 190, 255, 0.14);
+    --panel: rgba(25, 20, 52, 0.62);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font: 16px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+    background:
+      radial-gradient(1100px 760px at 82% -8%, rgba(126, 96, 255, 0.24), transparent 62%),
+      radial-gradient(900px 700px at -12% 34%, rgba(255, 205, 255, 0.09), transparent 60%),
+      radial-gradient(900px 700px at 60% 115%, rgba(80, 60, 200, 0.16), transparent 65%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 16%, #d9ccff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 72%, #ffffff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 44% 26%, #bfaaff 50%, transparent 51%),
+      radial-gradient(1px 1px at 62% 84%, #ffffff 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 76% 14%, #efe6ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 58%, #cfc2ff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 8% 82%, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 6%, #ffffff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 68% 46%, #d9ccff 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 44%, #ffffff 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 96% 86%, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 20% 54%, #cfc2ff 50%, transparent 51%);
+  }
+  .wrap { position: relative; width: min(1140px, 100%); margin: 0 auto; padding: 30px 24px 64px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 48px; align-items: center; padding: 44px 0 28px; }
+  .kicker { margin: 0 0 18px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; color: #a99be6; text-transform: uppercase; }
+  h1 { margin: 0 0 22px; font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1.02; font-weight: 800; letter-spacing: 0.01em; background: linear-gradient(115deg, #ffffff 25%, #cdbdff 68%, #9a87ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .cn { display: inline-block; margin-left: 0.18em; padding: 0.16em 0.42em; border: 1px solid var(--line); border-radius: 999px; vertical-align: 0.28em; font-size: 0.27em; font-weight: 500; letter-spacing: 0.22em; color: var(--accent); background: rgba(185, 166, 255, 0.07); -webkit-text-fill-color: var(--accent); }
+  .lead { margin: 0; max-width: 34em; font-size: 1.06rem; line-height: 1.9; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 34px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; padding: 0.86em 1.3em; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.045); color: var(--text); font: inherit; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease; }
+  .btn:hover { transform: translateY(-2px); border-color: rgba(200, 190, 255, 0.42); background: rgba(255, 255, 255, 0.09); }
+  .btn.primary { border-color: transparent; background: linear-gradient(135deg, #d3c4ff, #8e7dff 62%, #7864ff); color: #17122e; box-shadow: 0 14px 34px -12px rgba(142, 125, 255, 0.75); }
+  .btn.primary:hover { background: linear-gradient(135deg, #e2d6ff, #9d8cff 62%, #8471ff); }
+  .stats { display: flex; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--line); }
+  .stats > div { padding: 0 26px 0 0; margin-right: 26px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .stats dt { font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 7px 0 0; font-size: 0.76rem; letter-spacing: 0.12em; color: var(--muted); }
+
+  .media { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(180deg, rgba(40, 31, 82, 0.62), rgba(17, 13, 38, 0.72)); box-shadow: 0 34px 80px -34px rgba(90, 68, 220, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+  .media video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; background: #0a0818; }
+  .media figcaption { margin: 12px 6px 4px; text-align: center; font-size: 0.78rem; letter-spacing: 0.03em; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 42px 0 0; }
+  .card { padding: 22px 22px 24px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, rgba(32, 26, 66, 0.6), rgba(18, 14, 38, 0.52)); }
+  .card .tag { display: block; margin-bottom: 12px; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; color: #b9a6ff; text-transform: uppercase; }
+  .card h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 650; }
+  .card p { margin: 0; font-size: 0.88rem; line-height: 1.8; color: var(--muted); }
+
+  .start { margin: 52px 0 0; padding: 30px clamp(22px, 4vw, 40px) 32px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, rgba(26, 21, 56, 0.58), rgba(15, 12, 34, 0.55)); }
+  .start h2 { margin: 0 0 18px; font-size: 1.25rem; font-weight: 650; letter-spacing: 0.02em; }
+  .start ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 14px; }
+  .start li { position: relative; padding-left: 42px; color: var(--muted); font-size: 0.94rem; line-height: 1.85; counter-increment: step; }
+  .start li::before { content: counter(step); position: absolute; left: 0; top: 0.1em; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; font-size: 0.75rem; font-weight: 600; color: var(--accent); background: rgba(185, 166, 255, 0.07); }
+  .start li b { color: var(--text); font-weight: 600; }
+  a.link { color: #d5c8ff; text-decoration: none; border-bottom: 1px solid rgba(213, 200, 255, 0.35); }
+  a.link:hover { color: #fff; border-bottom-color: #fff; }
+  code { padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 0.86em; color: #ddd4ff; background: rgba(255, 255, 255, 0.04); }
+  .note { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.8; color: #8f88b0; }
+
+  footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.82rem; color: #8f88b0; }
+  footer a { color: #c8baff; text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 22px; }
+    .media { width: min(420px, 100%); margin: 0 auto; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 18px 16px 44px; }
+    .cards { grid-template-columns: 1fr; }
+    .stats > div { padding-right: 16px; margin-right: 16px; }
+    .stats dt { font-size: 1.4rem; }
+    .btn { padding: 0.8em 1.05em; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="copy">
+      <p class="kicker">Live2D · Cubism 4.0 · Character Model</p>
+      <h1>Shiro <span class="cn">白龙</span></h1>
+      <p class="lead">白发、龙角与星夜。可直接导入 VTube Studio 的 Live2D 角色模型，附带可离线运行的网页互动预览与完整制作素材。</p>
+      <div class="actions">
+        <a class="btn primary" href="Shiro-Interactive.html">▶ 进入互动预览</a>
+        <a class="btn" href="Shiro-Live2D.zip">下载模型</a>
+        <a class="btn" href="Shiro-Source.zip">下载制作素材</a>
+      </div>
+      <dl class="stats">
+        <div><dt>30</dt><dd>绘制部件</dd></div>
+        <div><dt>30</dt><dd>模型参数</dd></div>
+        <div><dt>5</dt><dd>动作</dd></div>
+        <div><dt>6</dt><dd>表情</dd></div>
+      </dl>
+    </div>
+    <figure class="media">
+      <video src="Shiro-Preview.mp4" poster="assets/preview.jpg" controls muted loop playsinline preload="metadata"></video>
+      <figcaption>18.5 秒预览视频 · 模型为透明背景，星空仅作展示</figcaption>
+    </figure>
+  </header>
+
+  <section class="cards" aria-label="特性">
+    <article class="card">
+      <span class="tag">VTube Studio</span>
+      <h3>模型开箱即用</h3>
+      <p>标准 Cubism 4.0 MOC3，含面捕参数、物理、5 段动作与 6 个表情。解压后把 <code>Shiro/</code> 放进 <code>Live2DModels</code> 即可加载。</p>
+    </article>
+    <article class="card">
+      <span class="tag">Offline Web</span>
+      <h3>单文件离线预览</h3>
+      <p>不联网、不调用摄像头与麦克风。拖动头部与视线、点按角色打招呼，可切换全身/特写/半身与绿幕背景。</p>
+    </article>
+    <article class="card">
+      <span class="tag">Source</span>
+      <h3>完整制作素材</h3>
+      <p>2280 × 3800 分层 PSD（30 图层）、图集与绑定脚本、动作脚本，方便改画或重新生成模型。</p>
+    </article>
+    <article class="card">
+      <span class="tag">Render</span>
+      <h3>原生运行库渲染</h3>
+      <p>预览视频由 Live2D 原生运行库渲染，模型为透明背景；网页演示共用同一份网格、纹理、关键形与动作数据。</p>
+    </article>
+  </section>
+
+  <section class="start">
+    <h2>三步开始</h2>
+    <ol>
+      <li><b>体验</b>　打开<a class="link" href="Shiro-Interactive.html">互动预览</a>，按住拖动控制头部与视线，点按角色可打招呼。</li>
+      <li><b>安装</b>　解压 <a class="link" href="Shiro-Live2D.zip">Shiro-Live2D.zip</a>，把整个 <code>Shiro/</code> 文件夹放进 VTube Studio 的 <code>Live2DModels</code> 目录（入口为 <code>Shiro.model3.json</code>）。</li>
+      <li><b>创作</b>　下载 <a class="link" href="Shiro-Source.zip">Shiro-Source.zip</a>，内含分层 PSD、素材说明与 Node.js / Python 制作脚本。</li>
+    </ol>
+    <p class="note">这是一个非官方角色模型，与 Live2D Inc.、VTube Studio 无关。模型由脚本直接生成，没有 Cubism Editor 的 <code>.cmo3</code> 工程。详细动作、参数映射与已知限制见 <a class="link" href="README.md">README</a>。</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/SZX-080425/shiro-live2d">GitHub 仓库</a>
+    <span>·</span>
+    <a href="Shiro-Preview.mp4">预览视频</a>
+    <span>·</span>
+    <a href="README.md">README</a>
+    <span>·</span>
+    <span>Shiro · 白龙</span>
+  </footer>
+</main>
+</body>
+</html>
